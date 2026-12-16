@@ -17,8 +17,6 @@
 * [[8. Teste de Esquemas|Teste-de-Esquemas]]
 * [[9. Load Tests|Load-Tests]]
 * [[10. Analise Estatica|Analise-Estatica]]
-
-### Opcionais (Implementados na Wiki)
 * [[11. Smoke Tests|Smoke-Tests]]
 * [[12. E2E Tests|E2E-Tests]]
 * [[13. Regression Tests|Regression-Tests]]
