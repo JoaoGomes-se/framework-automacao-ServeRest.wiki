@@ -8,23 +8,23 @@
 
 ## Integrantes do Grupo e Responsabilidades
 
-| Integrante | Modulos / Frentes Principais nos Laboratorios |
+| Integrante | Modulos / Frentes Principais |
 | :--- | :--- |
-| **Joao Victor Gomes de Araujo** | Carrinhos (Lab 1), Arquitetura e Linter (Lab 4), Organizacao por Tipo e Melhorias (Lab 5), Cobertura Manual e Esquemas com Ajv (Lab 6), Cargas e Jest/Supertest (Lab 7) |
-| **Enio Martins** | Produtos (Lab 1), Newman CLI (Lab 3), Configuracao/Ambiente, Refatoracao Pos-Singleton e Logger Winston (Lab 4), Status/Manutencao/Testes Unitarios/Execucoes Consecutivas (Lab 5), E2E/OpenAPI/Soft Assertions/Revisao Geral (Lab 6), Erro 429/Comparacao Local vs. Nuvem/Demo (Lab 7) |
-| **Kaio De Jesus Dias** | Login / Autenticacao (Lab 1), Supertest e Migracao (Lab 3), Refatoracao Inicial, Singleton RequestManager e TestContext (Lab 4), Fumaca/Regressao/Refatoracao/Monitoramento CI (Lab 5), Comparacao Cobertura e Ferramentas de Schema/Paralelismo (Lab 6), Proposta k6/Melhorias Recentes/Retrospectiva (Lab 7) |
-| **Jonatas Pereira da Silva** | Gerenciamento de Usuarios (Lab 1), Estrutura/Diagrama Singleton/LogReport/GenAI/Docs (Lab 4), Relatorios/Cobertura/Prompts IA/Estrutura CI (Lab 5), Cobertura via IA/Bail/Paralelismo/Relatorios (Lab 6), Demo Final/Defeitos/Conclusao/Referencias (Lab 7) |
+| **Joao Victor Gomes de Araujo** | Carrinhos, Arquitetura e Linter, Organizacao por Tipo e Melhorias, Cobertura Manual e Esquemas com Ajv, Cargas e Jest/Supertest |
+| **Enio Martins** | Produtos, Newman CLI, Configuracao/Ambiente, Refatoracao Pos-Singleton e Logger Winston, Status/Manutencao/Testes Unitarios/Execucoes Consecutivas, E2E/OpenAPI/Soft Assertions/Revisao Geral, Erro 429/Comparacao Local vs. Nuvem/Demo |
+| **Kaio De Jesus Dias** | Login / Autenticacao, Supertest e Migracao, Refatoracao Inicial, Singleton RequestManager e TestContext, Fumaca/Regressao/Refatoracao/Monitoramento CI, Comparacao Cobertura e Ferramentas de Schema/Paralelismo, Proposta k6/Melhorias Recentes/Retrospectiva |
+| **Jonatas Pereira da Silva** | Gerenciamento de Usuarios, Estrutura/Diagrama Singleton/LogReport/GenAI/Docs, Relatorios/Cobertura/Prompts IA/Estrutura CI, Cobertura via IA/Bail/Paralelismo/Relatorios, Demo Final/Defeitos/Conclusao/Referencias |
 
-## Diagrama UML de Fluxo — Evolucao da Arquitetura e Automacao (Labs 1 a 7)
+## Diagrama UML de Fluxo — Arquitetura e Evolucao Tecnica do Framework
 
 ```mermaid
 flowchart LR
-    L1["Lab 1: Planejamento e Exploratorios"] --> L2["Lab 2: Colecao Postman e Encadeamento"]
-    L2 --> L3["Lab 3: Newman CLI e PoC Jest/Supertest"]
-    L3 --> L4["Lab 4: 4 Camadas, Singleton, Contexto e Winston"]
-    L4 --> L5["Lab 5: Fumaca/Regressao, Cobertura 99,2% e CI"]
-    L5 --> L6["Lab 6: Cobertura IA, Ajv, OpenAPI, E2E e Paralelo"]
-    L6 --> L7["Lab 7: Carga Postman/Local, Erro 429, k6 e Demo"]
+    E1["Planejamento e Testes Exploratorios"] --> E2["Colecao Postman e Encadeamento"]
+    E2 --> E3["Newman CLI e Base Jest/Supertest"]
+    E3 --> E4["4 Camadas, Singleton, Contexto e Winston"]
+    E4 --> E5["Fumaca/Regressao, Cobertura 99,2% e CI"]
+    E5 --> E6["Cobertura IA, Ajv, OpenAPI, E2E e Paralelo"]
+    E6 --> E7["Carga Postman/Local, Erro 429, k6 e Demo"]
 ```
 
 ## Indice do Checklist na Wiki

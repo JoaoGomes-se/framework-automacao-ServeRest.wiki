@@ -2,7 +2,7 @@
 
 ## 1. Cobertura Estrutural de Codigo do Framework (`src/**/*.js`)
 
-| Arquivo / Camada | Antes Lab 5 (Stmts / Branch / Funcs) | Depois Lab 5 (Stmts / Branch / Funcs) |
+| Arquivo / Camada | Baseline Inicial (Stmts / Branch / Funcs) | Apos Expansao Unitaria (Stmts / Branch / Funcs) |
 | :--- | :---: | :---: |
 | `src/config/api.js` | 100% / 100% / 100% | 100% / 100% / 100% |
 | `src/core/context.js` | 100% / 100% / 100% | 100% / 100% / 100% |
@@ -15,9 +15,9 @@
 | `src/services/userService.js` | 90% / 66,66% / 100% | 100% / 100% / 100% |
 | **Total Geral (All files)** | **93,65% / 70,58% / 94,73%** | **99,2% / 92,15% / 100%** |
 
-* **Estado consolidado no Lab 7 (14 suites, 59 testes):** `99,25%` Statements/Lines, `91,8%` Branches e `100%` Functions.
+* **Estado consolidado final (14 suites, 59 testes):** `99,25%` Statements/Lines, `91,8%` Branches e `100%` Functions.
 
-## 2. Cobertura Funcional de Operacoes da API ServeRest (Lab 6)
+## 2. Cobertura Funcional de Operacoes da API ServeRest
 
 * **Analise manual e com IA (antes da suite E2E):** `11 de 16 operacoes (68,75%)` no criterio amplo e `10 de 16 operacoes (62,50%)` no criterio estrito.
 * **Com a suite E2E (`tests/e2e/fluxoCompraCompleto.test.js`):** Cobertura elevada para **16/16 operacoes (100%)** da API ServeRest.

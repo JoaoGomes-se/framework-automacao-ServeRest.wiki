@@ -21,23 +21,23 @@ flowchart TB
 ## Architecture Decision Records (ADRs)
 
 ### ADR-001: Arquitetura em Quatro Camadas com Dependencia Unidirecional
-* **Status:** Aceita (Lab 4).
+* **Status:** Aceita.
 * **Decisao:** Separar o codigo em **Testes**, **Servicos**, **Nucleo** e **Configuracao/Dados**, mantendo servicos livres de assercoes e dependencia apenas descendente.
 
 ### ADR-002: Padrao Singleton no `RequestManager`
-* **Status:** Aceita (Lab 4).
+* **Status:** Aceita.
 * **Decisao:** Implementar `RequestManager` com campo estatico privado `#instance`, bloqueio de `new RequestManager()` quando ja existe instancia ativa e `resetInstance()` exclusivo para testes unitarios.
 
 ### ADR-003: Uso de `TestContext` em Memoria e Dados Dinamicos
-* **Status:** Aceita (Labs 3–5).
+* **Status:** Aceita.
 * **Decisao:** Centralizar estado temporario no `TestContext`, gerar e-mails/produtos unicos e limpar dados/carrinhos nos hooks para evitar conflitos na API publica.
 
 ### ADR-004: Logger Estruturado com Winston e Mascaramento de Tokens
-* **Status:** Aceita (Labs 4 e 7).
+* **Status:** Aceita.
 * **Decisao:** Registrar eventos em `logs/execucao_YYYY-MM-DD_HH-mm-ss.log` com mascaramento de tokens Bearer e alertas para HTTP `429` e lentidao (`> SLOW_REQUEST_THRESHOLD_MS`).
 
 ### ADR-005: Jest + Supertest para Testes Funcionais/Contrato/E2E e Grafana k6 para Carga
-* **Status:** Aceita (Labs 3, 6 e 7).
+* **Status:** Aceita.
 * **Decisao:** Usar Jest + Supertest + Ajv para suites funcionais, de integracao, contrato e E2E, e reservar Grafana k6 (em proposta `tests/performance/*.perf.js` contra `http://localhost:3000`) para carga.
 
 ---

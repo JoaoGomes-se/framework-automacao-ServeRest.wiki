@@ -12,7 +12,7 @@ flowchart TD
     S6 --> S7["7. Limpeza no afterAll"]
 ```
 
-* **Arquivo principal:** `tests/e2e/fluxoCompraCompleto.test.js` (Lab 6).
+* **Arquivo principal:** `tests/e2e/fluxoCompraCompleto.test.js`.
 * **Impacto:** Elevou a cobertura de operacoes documentadas da ServeRest para **16/16 (100%)**.
 
 ---

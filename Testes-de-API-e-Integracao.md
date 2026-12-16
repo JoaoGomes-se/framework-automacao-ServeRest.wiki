@@ -1,12 +1,12 @@
 ﻿# Testes de API e Testes de Integracao (Postman e Newman)
 
-## 1. Planejamento e Cenarios (Lab 1)
+## 1. Planejamento e Cenarios Exploratorios
 Casos de teste `TC-[Modulo]-[nº]` (Positivo, Negativo, Limite e E2E) cobrindo `/login`, `/usuarios`, `/produtos` e `/carrinhos`.
 
-## 2. Automacao no Postman (Lab 2)
+## 2. Automacao no Postman
 Colecao organizada por modulo com extracao de `auth_token` no `POST /login`, `produto_id` no `POST /produtos`, `{{$randomInt}}` e limpeza preventiva de carrinho.
 
-## 3. Execucao CLI com Newman (Lab 3)
+## 3. Execucao CLI com Newman
 ```bash
 newman run ServeRest.postman_collection.json -e ServeRest.postman_environment.json -r cli,htmlextra --reporter-htmlextra-export relatorio-newman.html
 ```
