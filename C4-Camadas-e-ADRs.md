@@ -2,30 +2,14 @@
 
 > **Subpagina 4 de 4** do topico *Arquitetura C4/UML*.
 
-## Separacao em Quatro Camadas Unidirecionais
+## Diagrama UML de Camadas — Dependencia Unidirecional
 
-``mermaid
+```mermaid
 flowchart TB
-    subgraph L1["1. Camada de Testes (tests/)"]
-        T1["unitarios / funcionais / integracao / contrato / e2e"]
-    end
-
-    subgraph L2["2. Camada de Servicos (src/services/)"]
-        S1["authService.js | userService.js | productService.js | cartService.js"]
-    end
-
-    subgraph L3["3. Camada de Nucleo (src/core/)"]
-        N1["RequestManager (Singleton) | TestContext | logger.js (Winston)"]
-    end
-
-    subgraph L4["4. Camada de Configuracao, Helpers e Dados (src/config, src/helpers, src/data)"]
-        D1["api.js (.env / .env.staging) | utils.js | logReport.js | fetchSchema.js | *.json"]
-    end
-
-    L1 -->|"Chama operacoes de negocio (sem assercoes no servico)"| L2
-    L2 -->|"Usa gerenciador HTTP unico e interceptacao"| L3
-    L3 -->|"Le variaveis, utilitarios e grava logs/relatorios"| L4
-``
+    L1["1. Camada de Testes (tests/: unitarios, funcionais, integracao, contrato, e2e)"] --> L2["2. Camada de Servicos (src/services/: authService, userService, productService, cartService)"]
+    L2 --> L3["3. Camada de Nucleo (src/core/: RequestManager Singleton, TestContext, logger Winston)"]
+    L3 --> L4["4. Camada de Configuracao, Helpers e Dados (src/config/api.js, utils.js, logReport.js, fetchSchema.js, *.json)"]
+```
 
 | Camada | Diretorio | Responsabilidades |
 | :--- | :--- | :--- |

@@ -1,108 +1,99 @@
-﻿# Arquitetura C4 — Nivel 3 (Componentes/Classes) e Diagrama Singleton do RequestManager
+﻿# Arquitetura C4 — Nivel 3 (Classes UML) e Padrao Singleton do RequestManager
 
 > **Subpagina 3 de 4** do topico *Arquitetura C4/UML*.
 
 ## Diagrama de Classes UML — Nucleo, Servicos e Helpers
 
-``mermaid
+```mermaid
 classDiagram
     class RequestManager {
-        -static #instance : RequestManager | null
-        +baseUrl : string
-        +timeoutMs : number
-        +authToken : string | null
-        +defaultHeaders : Object
+        -static #instance
+        +string baseUrl
+        +number timeoutMs
+        +string authToken
         -constructor()
         +static getInstance() RequestManager
         +static resetInstance() void
-        +setAuthToken(token : string) void
-        +getAuthToken() string | null
+        +setAuthToken(token) void
+        +getAuthToken() string
         +clearAuthToken() void
-        -#applyHeaders(req, method, endpoint) SuperTestRequest
-        +get(endpoint : string) SuperTestRequest
-        +post(endpoint : string) SuperTestRequest
-        +put(endpoint : string) SuperTestRequest
-        +delete(endpoint : string) SuperTestRequest
+        +get(endpoint) Request
+        +post(endpoint) Request
+        +put(endpoint) Request
+        +delete(endpoint) Request
     }
 
     class TestContext {
-        -static #store : Map
-        +static set(key : string, value : any) void
-        +static get(key : string) any
-        +static has(key : string) boolean
-        +static delete(key : string) boolean
+        -static #store
+        +static set(key, value) void
+        +static get(key) any
+        +static has(key) boolean
+        +static delete(key) boolean
         +static clear() void
         +static all() Object
     }
 
     class LoggerWinston {
-        +log(info : Object) void
-        +info(msg : string, meta : Object) void
-        +warn(msg : string, meta : Object) void
-        +error(msg : string, meta : Object) void
-        +debug(msg : string, meta : Object) void
+        +info(msg, meta) void
+        +warn(msg, meta) void
+        +error(msg, meta) void
+        +debug(msg, meta) void
     }
 
     class AuthService {
-        -requestManager : RequestManager
-        +login(credenciais : Object) Request
+        +login(credenciais) Request
     }
 
     class UserService {
-        -requestManager : RequestManager
-        +cadastrar(payload : Object) Request
-        +listar(params : Object) Request
-        +buscarPorId(id : string) Request
-        +editar(id : string, payload : Object) Request
-        +excluir(id : string) Request
+        +cadastrar(payload) Request
+        +listar(params) Request
+        +buscarPorId(id) Request
+        +editar(id, payload) Request
+        +excluir(id) Request
     }
 
     class ProductService {
-        -requestManager : RequestManager
-        +cadastrar(payload : Object, token : string) Request
-        +listar(params : Object) Request
-        +buscarPorId(id : string) Request
-        +editar(id : string, payload : Object, token : string) Request
-        +excluir(id : string, token : string) Request
+        +cadastrar(payload, token) Request
+        +listar(params) Request
+        +buscarPorId(id) Request
+        +editar(id, payload, token) Request
+        +excluir(id, token) Request
     }
 
     class CartService {
-        -requestManager : RequestManager
-        +cadastrar(payload : Object, token : string) Request
-        +listar(params : Object) Request
-        +buscarPorId(id : string) Request
-        +concluirCompra(token : string) Request
-        +cancelarCompra(token : string) Request
+        +cadastrar(payload, token) Request
+        +listar(params) Request
+        +buscarPorId(id) Request
+        +concluirCompra(token) Request
+        +cancelarCompra(token) Request
     }
 
-    AuthService --> RequestManager : getInstance()
-    UserService --> RequestManager : getInstance()
-    ProductService --> RequestManager : getInstance()
-    CartService --> RequestManager : getInstance()
-    RequestManager --> LoggerWinston : registra HTTP / 429 / lentidao
-``
+    AuthService --> RequestManager
+    UserService --> RequestManager
+    ProductService --> RequestManager
+    CartService --> RequestManager
+    RequestManager --> LoggerWinston
+```
 
-## Diagrama Especifico do Padrao Singleton — `RequestManager`
+## Diagrama UML de Atividades — Padrao Singleton no `RequestManager`
 
-``mermaid
+```mermaid
 flowchart TD
-    Start(["Chamada a RequestManager.getInstance()"]) --> Check{"RequestManager.#instance<br/>esta nulo?"}
-    Check -->|"Sim"| Create["Executa new RequestManager()<br/>(valida que #instance ainda e nulo)"]
-    Create --> Init["Configura baseUrl, timeoutMs,<br/>authToken = null e defaultHeaders JSON"]
-    Init --> Save["Armazena em RequestManager.#instance"]
-    Save --> ReturnInst["Retorna RequestManager.#instance"]
-    Check -->|"Nao"| ReturnInst
+    Start["RequestManager.getInstance()"] --> Check{"#instance existe?"}
+    Check -- "Sim" --> ReturnInst["Retorna #instance"]
+    Check -- "Nao" --> Create["Cria instancia unica, configura baseUrl, timeoutMs e headers, salva em #instance"]
+    Create --> ReturnInst
 
-    DirectNew(["Chamada externa: new RequestManager()"]) --> HasInst{"Ja existe<br/>#instance?"}
-    HasInst -->|"Sim"| ThrowErr["Lanca Error:<br/>Instancia ja existente. Utilize RequestManager.getInstance()"]
-    HasInst -->|"Nao"| Create
+    NewCall["new RequestManager()"] --> HasInst{"#instance ja existe?"}
+    HasInst -- "Sim" --> ThrowErr["Lanca Error de instancia duplicada"]
+    HasInst -- "Nao" --> Create
 
-    Reset(["RequestManager.resetInstance()<br/>(usado em testes unitarios)"]) --> ClearRef["RequestManager.#instance = null"]
-``
+    Reset["RequestManager.resetInstance()"] --> Clear["#instance = null (isolamento em testes unitarios)"]
+```
 
-## Diagrama de Sequencia — Chamada Autenticada via Servico e Singleton
+## Diagrama UML de Sequencia — Chamada Autenticada via Servico e Singleton
 
-``mermaid
+```mermaid
 sequenceDiagram
     autonumber
     participant Test as Suite de Teste (Jest)
@@ -114,16 +105,15 @@ sequenceDiagram
 
     Test->>Svc: login(credenciais) / cadastrar(payload, token)
     Svc->>RM: getInstance()
-    RM-->>Svc: instancia unica #instance
+    RM-->>Svc: instancia unica
     Svc->>RM: post("/produtos").send(payload)
-    RM->>RM: #applyHeaders(req, "POST", "/produtos")
     RM->>API: HTTP POST /produtos (Headers + Timeout)
-    API-->>RM: Resposta HTTP (ex.: 201 Created / 401 / 403 / 429)
-    RM->>Log: grava linha estruturada (mascarando token)
+    API-->>RM: Resposta HTTP (201 / 401 / 403 / 429)
+    RM->>Log: registra evento (mascarando token)
     RM-->>Svc: resposta Supertest
-    Svc-->>Test: retorna resposta para assercoes expect()
+    Svc-->>Test: retorna resposta para expect()
     Test->>Ctx: set("produtoId", res.body._id)
-``
+```
 
 ---
 Anterior: [[C4 — Containers e Estrutura|C4-Containers]] | Proxima: [[C4 — Quatro Camadas e ADRs|C4-Camadas-e-ADRs]]

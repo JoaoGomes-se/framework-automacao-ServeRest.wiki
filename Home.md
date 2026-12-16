@@ -15,17 +15,17 @@
 | **Kaio De Jesus Dias** | Login / Autenticacao (Lab 1), Supertest e Migracao (Lab 3), Refatoracao Inicial, Singleton RequestManager e TestContext (Lab 4), Fumaca/Regressao/Refatoracao/Monitoramento CI (Lab 5), Comparacao Cobertura e Ferramentas de Schema/Paralelismo (Lab 6), Proposta k6/Melhorias Recentes/Retrospectiva (Lab 7) |
 | **Jonatas Pereira da Silva** | Gerenciamento de Usuarios (Lab 1), Estrutura/Diagrama Singleton/LogReport/GenAI/Docs (Lab 4), Relatorios/Cobertura/Prompts IA/Estrutura CI (Lab 5), Cobertura via IA/Bail/Paralelismo/Relatorios (Lab 6), Demo Final/Defeitos/Conclusao/Referencias (Lab 7) |
 
-## Visao Geral do Fluxo de Evolucao (Labs 1 a 7)
+## Diagrama UML de Fluxo — Evolucao da Arquitetura e Automacao (Labs 1 a 7)
 
-``mermaid
+```mermaid
 flowchart LR
-    L1["Lab 1<br/>Planejamento &<br/>Exploratorios"] --> L2["Lab 2<br/>Colecao Postman &<br/>Encadeamento"]
-    L2 --> L3["Lab 3<br/>Newman CLI &<br/>PoC Jest/Supertest"]
-    L3 --> L4["Lab 4<br/>4 Camadas, Singleton,<br/>Contexto & Winston"]
-    L4 --> L5["Lab 5<br/>Fumaca/Regressao,<br/>Cobertura 99,2% & CI"]
-    L5 --> L6["Lab 6<br/>Cobertura IA, Ajv,<br/>OpenAPI, E2E & Paralelo"]
-    L6 --> L7["Lab 7<br/>Carga Postman/Local,<br/>Erro 429, k6 & Demo"]
-``
+    L1["Lab 1: Planejamento e Exploratorios"] --> L2["Lab 2: Colecao Postman e Encadeamento"]
+    L2 --> L3["Lab 3: Newman CLI e PoC Jest/Supertest"]
+    L3 --> L4["Lab 4: 4 Camadas, Singleton, Contexto e Winston"]
+    L4 --> L5["Lab 5: Fumaca/Regressao, Cobertura 99,2% e CI"]
+    L5 --> L6["Lab 6: Cobertura IA, Ajv, OpenAPI, E2E e Paralelo"]
+    L6 --> L7["Lab 7: Carga Postman/Local, Erro 429, k6 e Demo"]
+```
 
 ## Indice do Checklist na Wiki
 

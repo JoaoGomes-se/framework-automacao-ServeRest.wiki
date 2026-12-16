@@ -1,12 +1,21 @@
 ﻿# Pipeline CI/CD e Execucao Continua
 
+## Diagrama UML de Fluxo — Esteira de Execucao Continua
+
+```mermaid
+flowchart LR
+    G["Gatilhos: push / PR / manual / cron"] --> J1["Job 1: qualidade-e-unitarios (npm run lint + npm run test:unit:coverage)"]
+    J1 -- "Aprovado" --> J2["Job 2: regressao-e-relatorios (npm run test:smoke + npm run test:coverage + artefatos 14d)"]
+    J1 -- "Falha" --> STOP["Interrompe antes de rodar contra API externa"]
+```
+
 ## 1. GitHub Actions (`.github/workflows/ci.yml`)
 * **Gatilhos:** `push` na `main`, `pull_request` para `main`, `workflow_dispatch` e `schedule` (`cron: "0 3 * * *"`).
 * **Job `qualidade-e-unitarios`:** Checkout, Node 20 com cache `npm`, `npm ci`, `npm run lint` e `npm run test:unit:coverage`.
-* **Job `regressao-e-relatorios` (`needs: qualidade-e-unitarios`):** Roda `npm run test:smoke` e `npm run test:coverage`, gera resumo no `` via `.github/scripts/summarize-junit.js` e publica o artefato `relatorios-e-cobertura` (`if: always()`, retencao de 14 dias).
+* **Job `regressao-e-relatorios` (`needs: qualidade-e-unitarios`):** Roda `npm run test:smoke` e `npm run test:coverage`, gera resumo no `$GITHUB_STEP_SUMMARY` via `.github/scripts/summarize-junit.js` e publica o artefato `relatorios-e-cobertura` (`if: always()`, retencao de 14 dias).
 
 ## 2. Equivalencia com Estagios GitLab CI (`.gitlab-ci.yml`)
-``yaml
+```yaml
 stages:
   - compile
   - static_analysis
@@ -72,7 +81,7 @@ build_artifact_job:
     expire_in: 14 days
     paths:
       - reports/
-``
+```
 
 ---
 Voltar para: [[Inicio|Home]]
