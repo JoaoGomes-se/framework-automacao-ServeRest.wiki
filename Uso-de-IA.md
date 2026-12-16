@@ -1,6 +1,6 @@
-﻿# Uso de IA Generativa na Refatoracao, Testes e Analises
+﻿# Uso de IA apra criação de JASON, Simulação de cenarios paa testes em massa. 
 
-A equipe utilizou **Gemini** e **Claude** com revisao humana, conferencia na documentacao oficial, adequacao ao contexto da ServeRest e validacao com `npm run lint` e execucao dos testes.
+A equipe utilizou **Gemini** e **Claude** com revisao humana, conferencia na documentacao oficial, adequacao ao contexto da ServeRest e validacao com `npm run lint` e execucao dos testes manualmente.
 
 ## Prompts Principais Registrados
 
